@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .role-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .role-card {
+            padding: 30px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 200px;
+            background: #f9fcff;
+        }
+        .role-card:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-5px);
+        }
+        .role-card h3 { margin-bottom: 10px; }
+        .role-card p { font-size: 13px; color: #666; }
+        .role-card:hover p { color: #e0e0e0; }
+        
+        /* Стили для модального окна ввода пароля */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .modal-content input {
+            margin: 15px 0;
+            text-align: center;
+        }
+        .modal-content .error {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <p>ООО Striker Industries</p>
+    <p style="text-align: center; font-size: 16px; color: #7f8c8d; margin-bottom: 5px; font-weight: 600;"></p>
+    <h1>Добро пожаловать!</h1>
+    <p style="text-align:center; margin-bottom:20px; color:#666;">Выберите, как вы хотите войти в систему</p>
+
+    <div class="role-buttons">
+        <!-- Кнопка Пользователя -->
+        <div class="role-card" onclick="window.location.href='index.html'">
+            <h3>👤 Пользователь</h3>
+            <p>Оставить отзыв или жалобу</p>
+        </div>
+
+        <!-- Кнопка Администратора -->
+        <div class="role-card" onclick="openAdminModal()">
+            <h3>🔐 Администратор</h3>
+            <p>Просмотр аналитики и отзывов</p>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для ввода пароля -->
+<div class="modal" id="adminModal">
+    <div class="modal-content">
+        <h3>Вход для администратора</h3>
+        <p style="font-size: 13px; color: #666;">Введите пароль для доступа к аналитике</p>
+        <input type="password" id="adminPassword" placeholder="Пароль">
+        <div class="error" id="passError">Неверный пароль!</div>
+        <div style="display: flex; gap: 10px;">
+            <button onclick="checkPassword()" style="width: 100%; background: #27ae60;">Войти</button>
+            <button onclick="closeAdminModal()" style="width: 100%; background: #95a5a6;">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openAdminModal() {
+        document.getElementById('adminModal').style.display = 'flex';
+        document.getElementById('adminPassword').value = '';
+        document.getElementById('passError').style.display = 'none';
+        document.getElementById('adminPassword').focus();
+    }
+
+    function closeAdminModal() {
+        document.getElementById('adminModal').style.display = 'none';
+    }
+
+    function checkPassword() {
+        const pass = document.getElementById('adminPassword').value;
+        if (pass === '1234') {
+            // Запоминаем, что вошли как админ
+            sessionStorage.setItem('userRole', 'admin');
+            window.location.href = 'admin.html';
+        } else {
+            document.getElementById('passError').style.display = 'block';
+        }
+    }
+
+    function loginAsUser() {
+        sessionStorage.setItem('userRole', 'user');
+        window.location.href = 'index.html';
+    }
+
+    // Позволяем нажать Enter для ввода
+    document.getElementById('adminPassword').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') checkPassword();
+    });
+</script>
+</body>
+</html>

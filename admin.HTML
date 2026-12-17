@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель администратора — Аналитика</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="nav-links">
+        <a href="login.HTML" onclick="sessionStorage.clear()" style="background: #e74c3c;">Выйти</a>
+    </div>
+
+    <h1>Панель администратора</h1>
+
+    <h2>Сводная статистика</h2>
+    <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="value">—</div><div class="label">Загрузка…</div></div>
+    </div>
+
+    <h2>Критические отзывы (оценка 1–2)</h2>
+    <div id="criticalBlock">Загрузка…</div>
+
+    <h2>Все отзывы</h2>
+    <div class="filter-row">
+        <select id="filterRating">
+            <option value="">Все оценки</option>
+            <option value="1">1 ★</option>
+            <option value="2">2 ★</option>
+            <option value="3">3 ★</option>
+            <option value="4">4 ★</option>
+            <option value="5">5 ★</option>
+        </select>
+        <select id="filterCategory">
+            <option value="">Все категории</option>
+            <option value="Сервис">Сервис</option>
+            <option value="Качество">Качество</option>
+            <option value="Скорость">Скорость</option>
+            <option value="ИТ-поддержка">ИТ-поддержка</option>
+        </select>
+        <button type="button" id="resetFilters">Сбросить</button>
+    </div>
+    <div id="reviewsBlock">Загрузка…</div>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
